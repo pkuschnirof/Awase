@@ -1,0 +1,4 @@
+# The distribution is read on Linux: every text file travels with LF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
