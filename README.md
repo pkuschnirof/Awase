@@ -9,7 +9,7 @@ Nothing under `apps/api/src` reads the domain. Adding one is a schema and a prof
 
 ```
 npm install
-npm test              # the service: 48 tests
+npm test              # the service: 76 tests
 npm run test:web      # the console view model: 10 tests
 npm run converge      # fold every document of the workload in 200 delivery orders
 npm run workload      # run the workload, then read it back at four different page sizes
@@ -44,7 +44,7 @@ Three consequences shape the whole codebase:
 
 3. **Withdrawal cannot be a value.** If presence were a register, a stale `live` arriving after a
    `gone` would resurrect the document. Presence is delete-wins: once gone, gone, whatever stamp
-   arrives later. It is the one merge in the system that ignores the stamp order on purpose.
+   arrives later. It is the one merge in the system that ignores stamp order.
 
 ## What is in here
 
