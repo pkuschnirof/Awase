@@ -1,0 +1,33 @@
+{
+  "name": "awase",
+  "version": "0.4.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Awase -- an offline-first synchronisation service. Declare the document shape as data; replicas edit without coordination and converge to the same bytes.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm --workspace apps/api test",
+    "test:web": "npm --workspace apps/web test",
+    "test:all": "npm --workspace apps/api test && npm --workspace apps/web test",
+    "serve": "node apps/api/src/cli/serve.js",
+    "workload": "node apps/api/src/cli/workload.js",
+    "converge": "node apps/api/src/cli/converge.js",
+    "metadata": "node apps/api/src/cli/metadata.js",
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build"
+  },
+  "keywords": [
+    "synchronisation",
+    "offline-first",
+    "replication",
+    "convergence",
+    "hybrid-logical-clock",
+    "version-vector"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "catalog",
+  "workspace": "catalog",
+  "schema": "catalog",
+  "documentType": "item",
+  "port": 4201,
+  "sync": { "pageLimit": 250 },
+  "workload": {
+    "seed": 4471,
+    "replicas": 8,
+    "documents": 120,
+    "editsPerReplica": 40,
+    "offlineWindows": 3
+  }
+}

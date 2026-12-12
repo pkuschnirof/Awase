@@ -1,0 +1,72 @@
+name: CI
+
+# The service has no runtime dependencies, so `npm ci --ignore-scripts` covers it and there is
+# nothing to compile. The console is the only workspace with a build.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+  test-console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: npm run test:web
+
+  build-console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+
+  converge:
+    # Folds every document of both profile workloads in 200 delivery orders. A disagreement fails
+    # the job and the output carries the delivery sequence that produced it.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        profile: [board, catalog]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: node apps/api/src/cli/converge.js --profile=${{ matrix.profile }} --orders=200
+
+  workload:
+    # Reads the same workload back at four page sizes and compares the replicas byte for byte.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: node apps/api/src/cli/workload.js --readers=4
+      - run: node apps/api/src/cli/metadata.js --points=8

@@ -1,0 +1,15 @@
+{
+  "name": "board",
+  "workspace": "board",
+  "schema": "board",
+  "documentType": "card",
+  "port": 4200,
+  "sync": { "pageLimit": 500 },
+  "workload": {
+    "seed": 20261212,
+    "replicas": 5,
+    "documents": 40,
+    "editsPerReplica": 60,
+    "offlineWindows": 2
+  }
+}

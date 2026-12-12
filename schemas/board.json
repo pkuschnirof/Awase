@@ -1,0 +1,38 @@
+{
+  "name": "board",
+  "revision": 3,
+  "documents": {
+    "card": {
+      "fields": {
+        "exists": { "type": "presence" },
+        "title": { "type": "register", "of": "text", "max": 280 },
+        "column": {
+          "type": "register",
+          "of": "enum",
+          "values": ["intake", "active", "blocked", "closed"]
+        },
+        "weight": { "type": "register", "of": "integer", "min": 0, "max": 100 },
+        "due": { "type": "register", "of": "instant" },
+        "pinned": { "type": "register", "of": "boolean" },
+        "labels": {
+          "type": "map",
+          "keyMax": 32,
+          "of": { "type": "register", "of": "boolean" }
+        },
+        "notes": {
+          "type": "map",
+          "keyMax": 32,
+          "of": { "type": "register", "of": "text", "max": 2000 }
+        }
+      }
+    },
+    "column": {
+      "fields": {
+        "exists": { "type": "presence" },
+        "name": { "type": "register", "of": "text", "max": 80 },
+        "position": { "type": "register", "of": "integer", "min": 0, "max": 9999 },
+        "wip_limit": { "type": "register", "of": "integer", "min": 0, "max": 999 }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@awase/api",
+  "version": "0.4.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

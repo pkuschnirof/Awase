@@ -1,0 +1,32 @@
+{
+  "name": "catalog",
+  "revision": 2,
+  "documents": {
+    "item": {
+      "fields": {
+        "exists": { "type": "presence" },
+        "sku": { "type": "register", "of": "text", "max": 48 },
+        "name": { "type": "register", "of": "text", "max": 160 },
+        "state": {
+          "type": "register",
+          "of": "enum",
+          "values": ["draft", "listed", "withdrawn"]
+        },
+        "unit_minor": { "type": "register", "of": "integer", "min": 0 },
+        "listed_at": { "type": "register", "of": "instant" },
+        "attributes": {
+          "type": "map",
+          "keyMax": 48,
+          "of": { "type": "register", "of": "text", "max": 512 }
+        }
+      }
+    },
+    "shelf": {
+      "fields": {
+        "exists": { "type": "presence" },
+        "name": { "type": "register", "of": "text", "max": 120 },
+        "slot": { "type": "register", "of": "integer", "min": 0, "max": 4095 }
+      }
+    }
+  }
+}
